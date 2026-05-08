@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-syne: "Syne", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --color-amber-primary: #fbbf24;
+}
+
+@layer utilities {
+  .bg-dot-grid {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+  
+  .dark .bg-dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px);
+  }
+
+  .glass-panel {
+    @apply bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xl border border-zinc-200/50 dark:border-zinc-800/50 shadow-sm;
+  }
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Custom animated dashed flow links */
+.flow-link-animated {
+  stroke-dasharray: 6 6;
+  animation: flowScroll 2s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@keyframes flowScroll {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+

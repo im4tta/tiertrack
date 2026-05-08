@@ -1,0 +1,85 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Default helpers
+    function isSignedIn() { return request.auth != null; }
+    function isVerifiedUser() { return isSignedIn() && request.auth.token.email_verified == true; }
+    function isValidString(val, maxLen) { return val is string && val.size() <= maxLen; }
+    function isValidId(id) { return isValidString(id, 128) && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    function isValidResource(data) {
+      return data.keys().hasAll(['id', 'userId', 'name', 'type', 'status', 'x', 'y']) &&
+        data.keys().hasAny(['email', 'dashboardUrl']) == true || data.keys().hasAny(['email', 'dashboardUrl']) == false && // Allows optional
+        isValidId(data.id) &&
+        isValidString(data.userId, 128) &&
+        data.userId == request.auth.uid &&
+        isValidString(data.name, 255) && data.name.size() > 0 &&
+        isValidString(data.type, 50) && data.type.size() > 0 &&
+        isValidString(data.status, 50) && data.status.size() > 0 &&
+        data.x is number &&
+        data.y is number &&
+        (data.get('email', '') == '' || isValidString(data.get('email', ''), 255)) &&
+        (data.get('dashboardUrl', '') == '' || isValidString(data.get('dashboardUrl', ''), 500));
+    }
+
+    function isValidLink(data) {
+      return data.keys().hasAll(['id', 'userId', 'sourceId', 'targetId']) &&
+        data.keys().size() == 4 &&
+        isValidId(data.id) &&
+        isValidString(data.userId, 128) &&
+        data.userId == request.auth.uid &&
+        isValidId(data.sourceId) &&
+        isValidId(data.targetId);
+    }
+
+    match /resources/{resourceId} {
+      allow read: if isVerifiedUser() && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      
+      allow create: if isVerifiedUser() &&
+        isValidId(resourceId) &&
+        isValidResource(incoming());
+
+      allow update: if isVerifiedUser() &&
+        isValidId(resourceId) && 
+        existing().userId == request.auth.uid &&
+        isValidResource(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'type', 'status', 'x', 'y', 'email', 'dashboardUrl']);
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(resourceId) && 
+        existing().userId == request.auth.uid;
+    }
+
+    match /links/{linkId} {
+      allow read: if isVerifiedUser() && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      
+      allow create: if isVerifiedUser() &&
+        isValidId(linkId) &&
+        isValidLink(incoming());
+
+      allow update: if isVerifiedUser() &&
+        isValidId(linkId) && 
+        existing().userId == request.auth.uid &&
+        isValidLink(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['sourceId', 'targetId']);
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(linkId) && 
+        existing().userId == request.auth.uid;
+    }
+  }
+}

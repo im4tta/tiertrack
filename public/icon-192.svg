@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0c0c0e"/>
+      <stop offset="100%" style="stop-color:#1a1a1e"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <rect width="192" height="192" fill="url(#bg)" rx="32" filter="url(#shadow)"/>
+  <!-- Tier 1 (Bottom) -->
+  <rect x="32" y="109" width="128" height="38" fill="#fbbf24" rx="8" opacity="0.4"/>
+  <!-- Tier 2 (Middle) -->
+  <rect x="48" y="71" width="96" height="38" fill="#fbbf24" rx="8" opacity="0.7"/>
+  <!-- Tier 3 (Top) -->
+  <rect x="64" y="33" width="64" height="38" fill="#fbbf24" rx="8"/>
+  <!-- Tracking dot -->
+  <circle cx="152" cy="40" r="12" fill="#ef4444"/>
+  <circle cx="152" cy="40" r="6" fill="white"/>
+</svg>

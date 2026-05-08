@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Resource": {
+      "title": "Resource",
+      "description": "A node in the map with 3-level hierarchy: Email -> Service -> Project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["Email", "Supabase", "Neon", "Vercel", "GitHub", "GitLab", "Bitbucket", "AIStudio", "OpenAI", "Anthropic", "Cohere", "AWS", "GCP", "Azure", "DigitalOcean", "Linode", "Hetzner", "Cloudflare", "Firebase", "MongoDB", "PlanetScale", "Upstash", "Stripe", "Twilio", "SendGrid", "Telegram", "Discord", "Slack", "Figma", "Notion", "Linear", "VercelTeams", "Railway", "Render", "DockerHub", "NPM", "PyPI", "Other"] },
+        "status": { "type": "string", "enum": ["Ok", "Warning", "Paused", "Error"] },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "email": { "type": "string", "optional": true, "description": "Associated email address (auto-derived from parent Email)" },
+        "parentId": { "type": "string", "optional": true, "description": "Parent resource ID for hierarchy (Email -> Service -> Project)" },
+        "dashboardUrl": { "type": "string", "optional": true, "description": "Dashboard or external URL" },
+        "description": { "type": "string", "optional": true, "description": "Optional description for projects" },
+        "pausedAt": { "type": "string", "optional": true, "description": "ISO timestamp when status changed to Paused (auto-set)" },
+        "resumeBy": { "type": "string", "optional": true, "description": "ISO date when user plans to resume (manually set for alerts)" }
+      },
+      "required": ["id", "userId", "name", "type", "status", "x", "y"]
+    },
+    "Link": {
+      "title": "Link",
+      "description": "A connection between resources",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "targetId": { "type": "string" }
+      },
+      "required": ["id", "userId", "sourceId", "targetId"]
+    }
+  },
+  "firestore": {
+    "/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/Resource" },
+      "description": "User resources collection"
+    },
+    "/links/{linkId}": {
+      "schema": { "$ref": "#/entities/Link" },
+      "description": "User links collection"
+    }
+  }
+}

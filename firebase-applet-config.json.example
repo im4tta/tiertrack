@@ -1,0 +1,10 @@
+{
+  "projectId": "your-firebase-project-id",
+  "appId": "1:123456789012:web:your-app-id",
+  "apiKey": "your-firebase-api-key",
+  "authDomain": "your-project-id.firebaseapp.com",
+  "firestoreDatabaseId": "your-database-id",
+  "storageBucket": "your-project-id.firebasestorage.app",
+  "messagingSenderId": "123456789012",
+  "measurementId": "your-measurement-id"
+}

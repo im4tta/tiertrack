@@ -1,0 +1,30 @@
+import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+const EMAIL_COLORS = [
+  'bg-blue-500', 'bg-indigo-500', 'bg-purple-500', 'bg-pink-500',
+  'bg-rose-500', 'bg-orange-500', 'bg-emerald-500', 'bg-teal-500',
+  'bg-cyan-500', 'bg-sky-500'
+];
+
+export function getEmailColor(email?: string) {
+  if (!email) return 'bg-zinc-200 dark:bg-zinc-800';
+  
+  let hash = 0;
+  for (let i = 0; i < email.length; i++) {
+    hash = email.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  
+  const index = Math.abs(hash) % EMAIL_COLORS.length;
+  return EMAIL_COLORS[index];
+}
+
+export function getEmailInitials(email?: string) {
+  if (!email) return '';
+  const parts = email.split('@')[0].split(/[._-]/);
+  return parts.slice(0, 2).map(p => p[0]?.toUpperCase()).join('').substring(0, 2);
+}

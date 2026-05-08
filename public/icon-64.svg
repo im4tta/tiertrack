@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0c0c0e"/>
+      <stop offset="100%" style="stop-color:#1a1a1e"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#bg)" rx="12"/>
+  <!-- Tier 1 (Bottom) -->
+  <rect x="11" y="36" width="42" height="13" fill="#fbbf24" rx="2" opacity="0.4"/>
+  <!-- Tier 2 (Middle) -->
+  <rect x="16" y="23" width="32" height="13" fill="#fbbf24" rx="2" opacity="0.7"/>
+  <!-- Tier 3 (Top) -->
+  <rect x="21" y="10" width="22" height="13" fill="#fbbf24" rx="2"/>
+  <!-- Tracking dot -->
+  <circle cx="51" cy="13" r="4" fill="#ef4444"/>
+  <circle cx="51" cy="13" r="2" fill="white"/>
+</svg>

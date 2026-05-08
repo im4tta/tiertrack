@@ -1,0 +1,6 @@
+{
+  "name": "TierTracker",
+  "description": "Developer infrastructure tracking dashboard and visual flow map for managing Supabase, Vercel, Email, and Neon resources.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
